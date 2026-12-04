@@ -27,7 +27,10 @@
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="426.0">
               <children>
-                <Button fx:id="bNameApp" mnemonicParsing="false" onAction="#switchmain" styleClass="boton-titulo" text="Name App" />
+                <Button fx:id="bNameApp" mnemonicParsing="false" onAction="#switchmain" styleClass="boton-titulo" text="Recicladora San Pablo">
+                           <font>
+                              <Font name="DejaVu Serif Bold" size="25.0" />
+                           </font></Button>
               </children>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="426.0" spacing="30.0">
