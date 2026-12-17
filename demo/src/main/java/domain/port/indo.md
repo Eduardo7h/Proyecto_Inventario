@@ -1,1 +1,0 @@
-Los Puertos son Interfaces que definen qué puede hacer la aplicación, los controladores de javaFX solo conocen y llaman a estas interfaces 
