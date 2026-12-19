@@ -23,19 +23,19 @@
           <children>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="426.0" spacing="10.0">
               <children>
-                <ComboBox fx:id="Selec_usuario" prefWidth="150.0" promptText="Usuario" styleClass="Selector" />
+                <ComboBox fx:id="Selec_usuario" prefWidth="150.0" promptText="Usuario" styleClass="Selector"/>
               </children>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="426.0">
               <children>
-                <Button fx:id="bNameApp" mnemonicParsing="false" onAction="#switchmain" styleClass="boton-titulo" text="Name App" />
+                <Button fx:id="bNameApp" mnemonicParsing="false" onAction="#switchmain" styleClass="boton-titulo" text="Recicladora San Pablo"/>
               </children>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="426.0" spacing="30.0">
               <children>
-                <Button fx:id="bInventario" mnemonicParsing="false" onAction="#switchInventory" styleClass="boton-menu" text="Inventario" />
-                <Button fx:id="bHistorial" mnemonicParsing="false" onAction="#switchHystory" styleClass="boton-menu" text="Historial" />
-                <Button fx:id="bModificarP" mnemonicParsing="false" onAction="#switchPrice" styleClass="boton-menu" text="Modificar Precios" />
+                <Button fx:id="bInventario" mnemonicParsing="false" onAction="#switchInventory" styleClass="boton-menu" text="Inventario"/>
+                <Button fx:id="bHistorial" mnemonicParsing="false" onAction="#switchHystory" styleClass="boton-menu" text="Historial"/>
+                <Button fx:id="bModificarP" mnemonicParsing="false" onAction="#switchPrice" styleClass="boton-menu" text="Modificar Precios"/>
               </children>
             </HBox>
           </children>
@@ -51,7 +51,7 @@
           <children>
             <Label alignment="CENTER" prefHeight="42.0" prefWidth="976.0" text="Control de Inventario">
               <font>
-                <Font name="System Bold" size="30.0" />
+                <Font name="System Bold" size="30.0"/>
               </font>
             </Label>
             <HBox alignment="CENTER" prefHeight="161.0" prefWidth="976.0" spacing="20.0">
@@ -60,12 +60,12 @@
                   <children>
                     <Label layoutX="106.0" layoutY="14.0" prefHeight="25.0" prefWidth="255.0" text="Volumen en Bodega">
                       <font>
-                        <Font name="DejaVu Serif Bold" size="20.0" />
+                        <Font name="DejaVu Serif Bold" size="20.0"/>
                       </font>
                     </Label>
                     <Label alignment="CENTER" layoutX="148.0" layoutY="55.0" prefHeight="75.0" prefWidth="155.0" text="00.00 kg">
                       <font>
-                        <Font name="DejaVu Serif Bold" size="30.0" />
+                        <Font name="DejaVu Serif Bold" size="30.0"/>
                       </font>
                     </Label>
                   </children>
@@ -74,12 +74,12 @@
                   <children>
                     <Label layoutX="55.0" layoutY="29.0" prefHeight="25.0" prefWidth="341.0" text="Valor Estimado de Inventario">
                       <font>
-                        <Font name="DejaVu Serif Bold" size="20.0" />
+                        <Font name="DejaVu Serif Bold" size="20.0"/>
                       </font>
                     </Label>
                     <Label alignment="CENTER" layoutX="148.0" layoutY="61.0" prefHeight="75.0" prefWidth="155.0" text="\$00.00">
                       <font>
-                        <Font name="DejaVu Serif Bold" size="30.0" />
+                        <Font name="DejaVu Serif Bold" size="30.0"/>
                       </font>
                     </Label>
                   </children>
@@ -88,19 +88,19 @@
             </HBox>
             <Label alignment="CENTER" prefHeight="42.0" prefWidth="976.0" text="Materiales en Bodega">
               <font>
-                <Font name="DejaVu Serif Bold" size="30.0" />
+                <Font name="DejaVu Serif Bold" size="30.0"/>
               </font>
             </Label>
             <TableView prefHeight="404.0" prefWidth="976.0">
               <columns>
-                <TableColumn prefWidth="75.0" text="Materiales" />
-                <TableColumn prefWidth="75.0" text="Stock" />
-                <TableColumn prefWidth="75.0" text="Precio de Compra" />
-                <TableColumn prefWidth="75.0" text="Valor Estimado " />
-                <TableColumn prefWidth="75.0" text="Column X" />
+                <TableColumn prefWidth="75.0" text="Materiales"/>
+                <TableColumn prefWidth="75.0" text="Stock"/>
+                <TableColumn prefWidth="75.0" text="Precio de Compra"/>
+                <TableColumn prefWidth="75.0" text="Valor Estimado "/>
+                <TableColumn prefWidth="75.0" text="Column X"/>
               </columns>
               <columnResizePolicy>
-                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
               </columnResizePolicy>
             </TableView>
           </children>
@@ -116,40 +116,40 @@
           <children>
             <Label layoutX="20.0" layoutY="14.0" prefHeight="36.0" prefWidth="280.0" text="Registrar Salida">
               <font>
-                <Font name="DejaVu Serif Bold" size="30.0" />
+                <Font name="DejaVu Serif Bold" size="30.0"/>
               </font>
             </Label>
             <Label layoutX="23.0" layoutY="57.0" prefHeight="18.0" prefWidth="213.0" text="Venta a mayorista o vaciado">
               <font>
-                <Font size="15.0" />
+                <Font size="15.0"/>
               </font>
             </Label>
             <Label layoutX="23.0" layoutY="106.0" prefHeight="33.0" prefWidth="82.0" text="Material ">
               <font>
-                <Font size="15.0" />
+                <Font size="15.0"/>
               </font>
             </Label>
-            <ComboBox layoutX="20.0" layoutY="139.0" prefHeight="33.0" prefWidth="196.0" promptText="" />
+            <ComboBox layoutX="20.0" layoutY="139.0" prefHeight="33.0" prefWidth="196.0" promptText=""/>
             <Label layoutX="20.0" layoutY="191.0" prefHeight="22.0" prefWidth="184.0" text="Peso de Salida (Kg)">
               <font>
-                <Font size="15.0" />
+                <Font size="15.0"/>
               </font>
             </Label>
             <Label layoutX="14.0" layoutY="276.0" prefHeight="18.0" prefWidth="170.0" text="Precio de Venta ($/Kg)">
               <font>
-                <Font size="15.0" />
+                <Font size="15.0"/>
               </font>
             </Label>
-            <TextField layoutX="20.0" layoutY="223.0" prefHeight="33.0" prefWidth="196.0" />
-            <TextField layoutX="20.0" layoutY="312.0" prefHeight="33.0" prefWidth="196.0" />
-            <Button fx:id="bt_GSalida" layoutX="20.0" layoutY="537.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="143.0" styleClass="boton-GSalida" text="Guardar Salida" />
-            <Button fx:id="bt_Cancelar" layoutX="176.0" layoutY="537.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="110.0" styleClass="boton-Cancelar" text="Cancelar" />
+            <TextField layoutX="20.0" layoutY="223.0" prefHeight="33.0" prefWidth="196.0"/>
+            <TextField layoutX="20.0" layoutY="312.0" prefHeight="33.0" prefWidth="196.0"/>
+            <Button fx:id="bt_GSalida" layoutX="20.0" layoutY="537.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="143.0" styleClass="boton-GSalida" text="Guardar Salida"/>
+            <Button fx:id="bt_Cancelar" layoutX="176.0" layoutY="537.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="110.0" styleClass="boton-Cancelar" text="Cancelar"/>
             <Label layoutX="10.0" layoutY="457.0" prefHeight="33.0" prefWidth="290.0" text="Total Estimado: $00.00">
               <font>
-                <Font name="DejaVu Serif Bold" size="20.0" />
+                <Font name="DejaVu Serif Bold" size="20.0"/>
               </font>
             </Label>
-            <Line endX="173.0" layoutX="112.0" layoutY="402.0" startX="-100.0" />
+            <Line endX="173.0" layoutX="112.0" layoutY="402.0" startX="-100.0"/>
           </children>
         </Pane>
       </children>
