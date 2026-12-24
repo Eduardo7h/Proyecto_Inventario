@@ -1,4 +1,4 @@
-package domain.exception
+package domain.exception;
 /**
  * Se lanza cuando una cantidad es inválida: cero, negativa o incompatible
  * con la unidad de medida del material (gramos enteros para KG, piezas
