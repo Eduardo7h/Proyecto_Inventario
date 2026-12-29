@@ -76,13 +76,13 @@ Se definen **8 Puertos de Entrada** (siguiendo la nomenclatura de las Secciones 
 
 - **Requisitos / Casos de Uso:** RF-08 a RF-16, RF-26 a RF-30, RF-32, RN-03, RN-04, RN-05, RN-12, RN-13, RNF-04, RNF-09, CU-01, CU-02.
 - Por qué se define:  
-  Concentra el núcleo transaccional de compras y ventas para asegurar que **ninguna pantalla JavaFX calcule importes por su cuenta (`RF-12`) ni modifique inventario fuera de una transacción atómica (`RF-14`)**. Unifica tanto las compras de mostrador como las salidas/ventas (ya sea desde la vista principal o desde inventario) bajo las mismas invariantes: precios congelados al momento (`RF-08`), folio consecutivo compartido por local (`RF-13`), lectura de báscula con respaldo manual (`RF-11`), validación de stock no negativo en ventas (`RF-15`), inmutabilidad tras confirmar (`RF-16`) e impresión/reimpresión de tickets tolerante a fallos (`RF-28`, `RF-29`).
+  Concentra el núcleo transaccional de compras y ventas para asegurar que **ninguna pantalla JavaFX calcule importes por su cuenta (`RF-12`) ni modifique inventario fuera de una transacción atómica (`RF-14`)**. Unifica tanto las compras de mostrador como las salidas/ventas (ya sea desde la vista principal o desde inventario) bajo las mismas invariantes: precios congelados al momento (`RF-08`; en `COMPRA` siempre del catálogo y en `VENTA` con opción de precio acordado `> 0` **solo en sesión Administrador** sin mutar el catálogo), folio consecutivo compartido por local (`RF-13`), lectura de báscula con respaldo manual (`RF-11`), validación de stock no negativo en ventas (`RF-15`), inmutabilidad tras confirmar (`RF-16`) e impresión/reimpresión de tickets tolerante a fallos (`RF-28`, `RF-29`).
 - **Quién lo consume:** `PrimaryController` / `RegistroOperacionController`, `InventoryController` (panel de salida/venta) y `HistoryController` (consulta semanal y reimpresión).
 - **Operaciones propuestas:**
     - `leerPesoDesdeBascula()` *(timeout `< 3 s` según `RNF-09`; informa si debe habilitarse captura manual)*
-    - `calcularImporteRenglon(idMaterial, tipoOperacion, cantidad, precioAcordadoOpcional)` *(aplica única regla de redondeo `RNF-04`)*
-    - `registrarCompra(establecimientoId, proveedor, trabajador, detalles, estadoPago, responsablePagoOpcional)`
-    - `registrarVenta(establecimientoId, cliente, trabajador, detalles, estadoPago, responsablePagoOpcional)`
+    - `calcularImporteRenglon(idMaterial, tipoOperacion, cantidad, precioAcordadoOpcional)` *(aplica única regla de redondeo `RNF-04`; si `precioAcordadoOpcional` viene informado, **solo se acepta en `VENTA`**, con **sesión Administrador autenticada** y valor `> 0` — en `COMPRA` o sin permisos lanza `AccesoNoAutorizadoException` / `PrecioInvalidoException`)*
+    - `registrarCompra(establecimientoId, proveedor, trabajador, detalles, estadoPago, responsablePagoOpcional)` *(siempre toma `Material.precioCompraCentavos` del catálogo; ignora/rechaza precios acordados)*
+    - `registrarVenta(establecimientoId, cliente, trabajador, detalles, estadoPago, responsablePagoOpcional)` *(usa `Material.precioVentaCentavos` por defecto; permite `precioAcordado` `> 0` por renglón **solo en sesión Administrador** y lo congela en `DetalleOperacion` sin modificar el catálogo)*
     - `consultarHistorialSemanaActual(establecimientoId, filtroFolioOCliente, fechaOpcional)`
     - `consultarUltimasOperaciones(establecimientoId, limite)`
     - `reimprimirTicket(idOperacion)` *(imprime con estado de pago vigente y marca de copia)*
@@ -155,4 +155,3 @@ Se definen **8 Puertos de Entrada** (siguiendo la nomenclatura de las Secciones 
 1. **Documentación Javadoc por método**:
 
    - Documentar en cada método del puerto qué excepciones de `domain/exception` puede lanzar (ej. `StockInsuficienteException`, `CuentaBloqueadaException`, `AccesoNoAutorizadoException`) para que los controladores JavaFX sepan exactamente qué alertas mostrar sin inspeccionar la implementación en `application/service`.
-
