@@ -58,7 +58,7 @@ Se propone organizar las excepciones faltantes según las reglas de negocio del 
 
 | Excepción propuesta             | Sustento en SRS | Datos recomendados / Observación                                        |
 | ------------------------------- | --------------- | ----------------------------------------------------------------------- |
-| `PrecioInvalidoException`       | **RF-06**       | Cuando `precioCompra <= 0` o `precioVenta <= 0`.                        |
+| `PrecioInvalidoException`       | **RF-06**       | Cuando `precioCompra <= 0`, `precioVenta <= 0` o un precio acordado en venta es `<= 0` (o se envía en una compra). |
 | `MaterialDuplicadoException`    | **RF-05**       | El nombre del material debe ser único en el catálogo compartido.        |
 | `MaterialNoEliminableException` | **RF-05**       | Si un material tiene historial, no puede eliminarse; solo desactivarse. |
 
@@ -78,7 +78,7 @@ Se propone organizar las excepciones faltantes según las reglas de negocio del 
 | `EstablecimientoNoSeleccionadoException` | **RF-01, RN-01**                                     | Impide ejecutar operaciones sin establecimiento activo seleccionado.                                 |
 | `CredencialesInvalidasException`         | **RF-03, RF-04**                                     | Usuario o contraseña incorrectos (sin filtrar información sensible).                                 |
 | `CuentaBloqueadaException`               | **RF-04**                                            | Tras 5 intentos fallidos consecutivos, bloqueo por 1 minuto. Debe exponer `segundosRestantes` (o `bloqueadoHasta`) para notificar al usuario. |
-| `AccesoNoAutorizadoException`            | **RN-02, RF-05, RF-06, RF-24, RF-33, RF-37, RNF-06** | Cuando se intenta ejecutar una función administrativa sin sesión de administrador autenticada.       |
+| `AccesoNoAutorizadoException`            | **RN-02, RF-05, RF-06, RF-24, RF-33, RF-37, RNF-06** | Cuando se intenta ejecutar una función administrativa sin sesión de administrador autenticada (incluyendo fijar un precio acordado en venta). |
 
 ### E. Periodos y Cierre Semanal
 

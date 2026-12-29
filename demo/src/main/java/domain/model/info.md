@@ -29,10 +29,15 @@ Hallazgos principales:
 4. **Falta de campo para captura manual de peso (RF-11)**:
 
    - **RF-11** exige registrar si el peso se capturó manualmente por falla de la báscula (indicándolo en el registro y no en el ticket). Este atributo no aparece en el diagrama 5.2 ni en `Detalle_Operacion` de `schema.sql`.
-5. **Diferencia entre flujo de Venta en RF vs Sección 5.6**:
+5. **Diferencia entre flujo de Venta en RF vs Sección 5.6 (resuelta — Opción B):**
 
    - **RF-06 / RF-08** establecen precios de compra y venta definidos en el catálogo por el administrador.
-   - **Sección 5.6 (flujo 2, pág. 30)** describe una salida/venta a mayorista donde se captura un precio de venta acordado. El modelo `Operacion` / `DetalleOperacion` debe soportar fijar el `precioUnitarioCentavos` histórico en el detalle (RN-03) sin depender de mutar el catálogo.
+   - **Sección 5.6 (flujo 2, pág. 30)** describe una salida/venta a mayorista donde se captura un precio de venta acordado.
+   - **Decisión adoptada (Opción B):**
+     - En **`COMPRA`**, `DetalleOperacion` toma **siempre** `Material.precioCompraCentavos` del catálogo vigente.
+     - En **`VENTA`** (salida a mayorista o vaciado), por defecto usa `Material.precioVentaCentavos`, pero **se permite un precio acordado opcional (`> 0`)** únicamente si el usuario tiene **sesión de Administrador autenticada** (respetando **RN-02** / **RNF-06**).
+     - En ambos casos, el precio aplicado se guarda copiado como `precioUnitarioCentavos` histórico en el renglón (**RF-08**, **RN-03**) sin modificar el catálogo `Material`.
+     - *(Pendiente de alinear en `SRS.pdf`: actualizar RF-06/RF-07/RF-08, RN-02/RN-03 y CU-02 para formalizar esta excepción y definir si se auditará el precio de catálogo original cuando difiera, según **RNF-10**.)*
 6. **Inconsistencias menores en schema.sql que impactan el modelo**:
 
    - `Detalle_Cierre_Semanal` en el SRS (pág. 25) incluye `cantidad_movimiento` (ajustes, necesarios para **RF-31**: `final = inicial + comprado - vendido ± ajustes`), pero en `schema.sql` (líneas 81-89) esa columna fue omitida.
@@ -104,7 +109,8 @@ Para evitar un *modelo anémico* (clases solo con getters/setters y toda la lóg
 1. `Operacion` y `DetalleOperacion`(RF-08 a RF-21, RF-32, RN-03, RN-06, RN-07, RN-12, RN-13):
 
    - `DetalleOperacion`:
-       - Atributos: materialId, nombreMaterialSnapshot (útil para ticket/inmutabilidad), cantidad (`int`), unidad (`UnidadMedida`), precioUnitarioCentavos (`int` congelado al momento), subtotalCentavos (`int`), origenPeso (`OrigenPeso`: báscula o manual, **RF-11**).
+       - Atributos: materialId, nombreMaterialSnapshot (útil para ticket/inmutabilidad), cantidad (`int`), unidad (`UnidadMedida`), precioUnitarioCentavos (`int` congelado al momento; en `COMPRA` siempre proviene de `Material`, en `VENTA` proviene de `Material` o del precio acordado `> 0` autorizado por Administrador), subtotalCentavos (`int`), origenPeso (`OrigenPeso`: báscula o manual, **RF-11**).
+       - *(Opcional a confirmar para auditoría **RNF-10**: conservar también `precioCatalogoCentavos` o indicador de precio acordado en ventas cuyo precio difiera del catálogo.)*
        - Calcula `subtotalCentavos` al construirse mediante la regla única (**RF-12**, **RNF-04**).
    - `Operacion`:
        - Atributos: id, establecimientoId, idPeriodoCreacion, idPeriodoPago (nullable hasta pagarse), numeroConsecutivo (único por establecimiento compartido entre compras y ventas, **RF-13**, **RN-12**), tipo (`TipoOperacion`), fechaRegistro, `nombreClienteOProveedor`, nombreTrabajador, detalles (lista inmutable, mínimo 1), totalCentavos (`int`), estadoPago (`EstadoPago`), fechaPago (nullable), responsablePago (nullable), archivada (`boolean` o derivada de `estadoPago == PAGADO` y `idPeriodoPago` cerrado, **RF-34d**).
